@@ -1,0 +1,7 @@
+{
+  "name": "QRRecovery",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
