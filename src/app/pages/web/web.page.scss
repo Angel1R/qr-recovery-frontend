@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.background {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  /* CAMBIO: flex-start permite que el contenido respire y el scroll fluya natural */
+  align-items: flex-start; 
+  padding: 40px 20px;
+  background: linear-gradient(45deg, #ff0055, #ff7700, #ffbb00, #00ddff, #0044ff, #aa00ff);
+  background-size: 300% 300%;
+  animation: rainbow 12s ease infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-container {
+  width: 100%;
+  max-width: 1000px;
+  /* CAMBIO: Esto centra el contenedor verticalmente solo si hay espacio disponible */
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.52); 
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+  text-align: center;
+  color: white;
+}
+
+.header h1 {
+  font-size: 2.3rem;
+  margin: 0 0 5px 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card h2 {
+  color: white;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.tab-selector {
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.tab-selector button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.tab-selector button.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  font-size: 14px;
+  color: white;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  border-color: #00f2fe;
+  box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.15);
+}
+
+.error-badge {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid #dc3545;
+  color: #ff99a8;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.btn {
+  border: none;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-generar {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #002233;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 15px rgba(0, 242, 254, 0.3);
+}
+
+/* Contenedor del Código QR Estilizado */
+.qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 160px;
+}
+
+.qr-container img {
+  width: 160px;
+  background: white;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.no-qr-text {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  text-align: center;
+  padding: 0 20px;
+  line-height: 1.5;
+}
+
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+/* Personalización elegante de la barra de scroll de la tabla */
+.table-responsive::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.table-responsive::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+table {
+  width: 100%;
+  /* Cambiamos collapse a separate para manejar mejor los bordes redondeados y sombras */
+  border-collapse: separate; 
+  border-spacing: 0;
+  color: white;
+}
+
+th {
+    margin: 1000px;
+  padding: 16px 20px;
+  /* Fondo oscuro con un degradado sutil */
+  background: linear-gradient(90deg, rgba(20, 15, 25, 0.95) 0%, rgba(37, 27, 42, 0.95) 100%);
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.5px; /* Más espacio entre letras para toque elegante */
+  text-transform: uppercase;
+  color: #00f2fe; /* Texto color cyan para combinar con tu botón principal */
+  border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Efecto Neón interactivo: Una línea de luz que aparece debajo del encabezado al pasar el mouse */
+th::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; /* Se superpone sobre el border-bottom */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+th:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(37, 27, 42, 0.95) 0%, rgba(20, 15, 25, 0.95) 100%);
+}
+
+th:hover::after {
+  opacity: 1;
+}
+
+th:first-child { border-top-left-radius: 12px; }
+th:last-child { border-top-right-radius: 12px; }
+
+td {
+  padding: 12px 16px;  background: rgba(0, 0, 0, 0.15); /* Fondo ligeramente más oscuro que la tarjeta */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 13px; /* Letra un pelín más grande */
+  vertical-align: middle;
+}
+
+.table-row {
+  transition: all 0.3s ease;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table-row:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Colores Dinámicos de los Status Badges */
+.table-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-pendiente { background: rgba(255, 193, 7, 0.15); color: #ffca28; border: 1px solid rgba(255, 193, 7, 0.3); }
+.badge-aprobado { background: rgba(40, 167, 69, 0.15); color: #2ecc71; border: 1px solid rgba(40, 167, 69, 0.3); }
+.badge-cancelado { background: rgba(220, 53, 69, 0.15); color: #e74c3c; border: 1px solid rgba(220, 53, 69, 0.3); }
+
+.btn-table-cancelar {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  color: #ff8896;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-table-cancelar:hover {
+  background: #dc3545;
+  color: white;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  transform: translateY(-1px);
+}
+
+.text-center { text-align: center; }
+.text-muted { color: rgba(255,255,255,0.25); font-weight: bold; }
+.no-data { padding: 30px !important; color: rgba(255,255,255,0.4); font-style: italic; }
+
+.fade-in { animation: fadeIn 0.35s ease-out; }
+
+.phone-input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+/* ========================================================
+   NUEVO: ESTILIZACIÓN PREMIUM DE LA LADA
+   ======================================================== */
+.select-lada {
+  appearance: none; /* Mata la flecha fea por defecto */
+  -webkit-appearance: none;
+  background-color: rgba(0, 0, 0, 0.4);
+  /* Agregamos una flecha blanca personalizada limpia por código SVG */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 10px auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: white;
+  padding: 0 35px 0 15px; /* Más espacio a la derecha para la flecha nueva */
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  min-width: 100px;
+  transition: all 0.2s ease;
+}
+
+.select-lada:focus {
+  border-color: #00f2fe;
+  box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.15);
+}
+
+.select-lada option {
+  background: #1a1a24; /* Fondo oscuro y elegante para cuando se abra */
+  color: white;
+  padding: 10px;
+}
+
+button:disabled, input:disabled, select:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Interfaz de Verificación de PIN en la Web */
+.pin-verification-container, .success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  min-height: 250px;
+}
+
+.pin-instructions {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.pin-input-web {
+  width: 80% !important;
+  font-size: 28px !important;
+  letter-spacing: 8px;
+  text-align: center;
+  font-weight: 700;
+  color: #00f2fe !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 2px solid rgba(0, 242, 254, 0.3) !important;
+  border-radius: 12px;
+  padding: 12px 0 !important;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+  transition: all 0.3s ease;
+}
+
+.pin-input-web:focus {
+  border-color: #00f2fe !important;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+  outline: none;
+}
+
+.btn-verificar {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-verificar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+}
+
+/* Contenedor de Éxito */
+.success-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); text-shadow: 0 0 10px rgba(0, 242, 254, 0.2); }
+  to { transform: scale(1.1); text-shadow: 0 0 25px rgba(0, 242, 254, 0.6); }
+}

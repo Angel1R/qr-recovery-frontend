@@ -1,0 +1,132 @@
+<div class="background">
+  <div class="glass-container">
+    
+    <header class="header">
+      <h1>QR Recovery</h1>
+      <p>Mecanismo de autenticación y recuperación segura</p>
+    </header>
+
+    <div class="cards-grid">
+      
+      <div class="card">
+        <h2>Método de recuperación</h2>
+        
+        <div class="tab-selector">
+          <button type="button" [disabled]="cargando" [class.active]="metodoSeleccionado === 'correo'" (click)="cambiarMetodo('correo')">E-mail</button>
+          <button type="button" [disabled]="cargando" [class.active]="metodoSeleccionado === 'telefono'" (click)="cambiarMetodo('telefono')">Teléfono</button>
+        </div>
+
+        <div class="input-group">
+          @if(metodoSeleccionado === 'correo') {
+            <input type="email" placeholder="correo@ejemplo.com" [(ngModel)]="correo" [disabled]="cargando" class="fade-in">
+          } @else {
+            <div class="phone-input-container fade-in">
+              <select [(ngModel)]="ladaSeleccionada" [disabled]="cargando" class="select-lada">
+                @for(lada of ladas; track lada.codigo) {
+                  <option [value]="lada.codigo">{{ lada.pais }} ({{ lada.codigo }})</option>
+                }
+              </select>
+              <input type="tel" placeholder="1234567890" [(ngModel)]="telefono" [disabled]="cargando" inputmode="numeric" maxspan="10">
+            </div>
+          }
+        </div>
+
+        @if(mensajeError) {
+          <div class="error-badge fade-in">{{ mensajeError }}</div>
+        }
+
+        <button class="btn btn-generar" [disabled]="cargando" (click)="generarQR()">
+          {{ cargando ? 'Procesando...' : 'Generar Código QR' }}
+        </button>
+      </div>
+
+      <div class="card qr-card-wrapper">
+        @if (autenticadoExitosamente) {
+          <div class="success-container fade-in">
+            <div class="success-icon">🔑</div>
+            <h2>¡Acceso Concedido!</h2>
+            <p>Tu identidad ha sido verificada con éxito. Ya puedes ingresar al sistema.</p>
+          </div>
+        } @else if (mostrarPantallaPin) {
+          <div class="pin-verification-container fade-in">
+            <h2>Verificación de Seguridad</h2>
+            <p class="pin-instructions">Introduce el código de 6 dígitos que se muestra en tu aplicación móvil.</p>
+            
+            <div class="input-group text-center">
+              <input type="text" 
+                     placeholder="0 0 0 0 0 0" 
+                     [(ngModel)]="pinIntroducido" 
+                     maxlength="6" 
+                     class="pin-input-web"
+                     inputmode="numeric">
+            </div>
+
+            @if (mensajePinError) {
+              <div class="error-badge fade-in" style="margin-top: 15px;">{{ mensajePinError }}</div>
+            }
+
+            <button class="btn btn-verificar" (click)="verificarPin()">
+              Confirmar Identidad
+            </button>
+          </div>
+        } @else {
+          <h2>Código QR Activo</h2>
+          <div class="qr-container">
+            @if(qrString) {
+              <img [src]="qrString" alt="Código QR" class="fade-in">
+            } @else {
+              <p class="no-qr-text">Introduce tus datos para desplegar un código QR de autenticación.</p>
+            }
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <div class="card table-card">
+      <h2>Solicitud de Recuperación</h2> <div class="table-responsive">      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Identificador</th>
+              <th>Servicio</th>
+              <th>Status</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(solicitud of solicitudes; track solicitud._id) {
+              <tr class="table-row">
+                <td>{{ solicitud.correo || solicitud.telefono || 'Sin especificar' }}</td>
+                <td>{{ solicitud.servicio }}</td>
+                <td>
+                  <span class="table-badge" [ngClass]="{
+                    'badge-pendiente': solicitud.status === 'Pendiente',
+                    'badge-aprobado': solicitud.status === 'Aprobado',
+                    'badge-cancelado': solicitud.status === 'Cancelado'
+                  }">
+                    {{ solicitud.status }}
+                  </span>
+                </td>
+                <td class="text-center">
+                  @if(solicitud.status === 'Pendiente') {
+                    <button class="btn-table-cancelar fade-in" [disabled]="cargando" (click)="cancelar(solicitud._id)">
+                      Cancelar
+                    </button>
+                  } @else {
+                    <span class="text-muted">-</span>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center no-data">No se han encontrado registros en el servidor.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true">
+  <div class="background">
+    <div class="glass-container-mobile">
+      <div class="header-icon">
+        <span class="lock-glyph">🔒</span>
+      </div>
+      
+      <h1>Recuperación Cuenta</h1>
+      <p class="subtitle">Escanea el código QR que se muestra en tu pantalla web para validar tu identidad.</p>
+
+      <button class="btn-scan" (click)="escanearQR()" [disabled]="cargando">
+        {{ cargando ? 'Procesando...' : 'Escanear Código QR' }}
+      </button>
+
+      @if (mensajeError) {
+        <div class="alert-error">
+          {{ mensajeError }}
+        </div>
+      }
+
+      @if (pinGenerado !== "") {
+        <div class="pin-card">
+          <p class="pin-title">Introduce este código en la Web:</p>
+          <div class="pin-digits">
+            {{ pinGenerado }}
+          </div>
+          <div class="pin-timer-bar"></div>
+        </div>
+
+        <button class="btn-scan" style="margin-top: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); box-shadow: none;" (click)="regresarAlInicio()">
+          Escanear otro código
+        </button>
+      }
+    </div>
+  </div>
+</ion-content>

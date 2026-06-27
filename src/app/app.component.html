@@ -1,3 +1,7 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+
+  <app-mobile *ngIf="esMovil"></app-mobile>
+
+  <app-web *ngIf="!esMovil"></app-web>
+
 </ion-app>
